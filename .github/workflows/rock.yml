@@ -9,7 +9,7 @@ on:
 
 jobs:
   rock:
-    uses: canonical/rocks-actions/.github/workflows/Rock.yaml@4eb948fe7f0b1a41bc743f1a35c74180bc852e6a # v1.4.2
+    uses: canonical/rocks-actions/.github/workflows/Rock.yaml@8bfe4906b65510bcb8747194b073127fa99b2b58 # v1.4.2
     secrets: inherit
     permissions:
       packages: write
