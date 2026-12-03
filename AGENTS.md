@@ -1,10 +1,9 @@
 # AGENTS.md
 
 > [!IMPORTANT]
-> To create, change or fix a rock, use the **`rockcrafter`** skill. When the
-> rock needs a chisel slice that does not exist yet, use **`chisel-slicer`**.
-> Both come from [canonical/mason](https://github.com/canonical/mason), pinned
-> in `skills-lock.json`. If `.agents/skills/` is missing or empty, install them
+> To create, change or fix a rock, use the **`rockcrafter`** skill from
+> [canonical/mason](https://github.com/canonical/mason), pinned in
+> `skills-lock.json`. If `.agents/skills/` is missing or empty, install it
 > first:
 >
 > ```bash
