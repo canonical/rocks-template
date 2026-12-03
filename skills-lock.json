@@ -1,0 +1,23 @@
+{
+  "skills": {
+    "chisel-slicer": {
+      "commit": "b938cea195a114bcab6bb1239819306bfef93953",
+      "computedHash": "dd8ea4a3483a853ebc7c9fd5a72816fc53b7c6f908787ddf5149cacdac953cfd",
+      "installMode": "copy",
+      "ref": "v0.5.0",
+      "skillPath": "skills/chisel-slicer/SKILL.md",
+      "source": "canonical/mason",
+      "sourceType": "github"
+    },
+    "rockcrafter": {
+      "commit": "b938cea195a114bcab6bb1239819306bfef93953",
+      "computedHash": "e03776a756c010f85e3b669f443ece3199d7f47b5db66890dae3d4ee4f1f434b",
+      "installMode": "copy",
+      "ref": "v0.5.0",
+      "skillPath": "skills/rockcrafter/SKILL.md",
+      "source": "canonical/mason",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

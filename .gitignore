@@ -13,3 +13,7 @@
 .vscode/
 .idea/
 
+
+# Agent skills, installed from upstream mason via skills-lock.json
+.agents/skills/
+__pycache__/
