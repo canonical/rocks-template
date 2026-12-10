@@ -1,0 +1,40 @@
+name: Copilot setup steps
+
+# Prepares the environment of the GitHub Copilot coding agent before it starts.
+# Runs on its own when changed, and can be run manually to validate it.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  # The job must be called `copilot-setup-steps` to be picked up by Copilot.
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up rockcraft and LXD
+        uses: canonical/craft-actions/rockcraft/setup@5d072661cd0e3a60ad1b79d6ba93db88344e2b5b # v1.1.0
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      # Only rockcrafter is used here: slices are written outside of this
+      # environment, in a chisel-releases checkout so we avoid installing it here
+      # to prevent undesired commits to a different repository. The Caveat is that
+      # a rock will be left unchiseled if it contains packages that have no slices yet.
+      - name: Install the rockcrafter skill
+        env:
+          MASON_REF: v0.5.0
+        run: |
+          mkdir -p .agents/skills
+          curl -fsSL "https://codeload.github.com/canonical/mason/tar.gz/refs/tags/${MASON_REF}" \
+            | tar -xz -C .agents/skills --strip-components=2 "mason-${MASON_REF#v}/skills/rockcrafter"
