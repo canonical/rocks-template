@@ -31,7 +31,10 @@ jobs:
       # environment, in a chisel-releases checkout so we avoid installing it here
       # to prevent undesired commits to a different repository. The Caveat is that
       # a rock will be left unchiseled if it contains packages that have no slices yet.
-      - name: Install agent skills
+      - name: Install the rockcrafter skill
+        env:
+          MASON_REF: v0.5.0
         run: |
-          npx --yes skills install -y --frozen-lockfile
-          rm -rf .agents/skills/chisel-slicer
+          mkdir -p .agents/skills
+          curl -fsSL "https://codeload.github.com/canonical/mason/tar.gz/refs/tags/${MASON_REF}" \
+            | tar -xz -C .agents/skills --strip-components=2 "mason-${MASON_REF#v}/skills/rockcrafter"
