@@ -26,9 +26,8 @@ everything else.
 
 ## Rules
 
-- One rock version per branch (e.g. `8.3-24.04`); `main` is the newest.
-  `rockcraft.yaml` and its tests live at the repository root.
-- Don't change `.github/workflows/`, except the branch list in `rock.yml` for a
-  new version branch.
+- Create the rock in the directory `.github/ci.yaml` lists under `images`.
+- Don't change `.github/workflows/`.
 - Never write secrets; reference them as `secrets.<NAME>`.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
+  and end with an `Assisted-by: <agent name>` trailer.
