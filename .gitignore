@@ -13,3 +13,8 @@
 .vscode/
 .idea/
 
+
+# Agent skills, installed per project by any tool (.agents/, .claude/, ...)
+/.*/skills/
+/.*/*/skills/
+__pycache__/
