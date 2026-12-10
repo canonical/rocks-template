@@ -1,35 +1,34 @@
 # AGENTS.md
 
 > [!IMPORTANT]
-> To create, change or fix a rock, use the **`rockcrafter`** skill from
-> [canonical/mason](https://github.com/canonical/mason), pinned in
-> `skills-lock.json`. If `.agents/skills/` is missing or empty, install it
-> first:
+> Use the **`rockcrafter`** skill from [canonical/mason](https://github.com/canonical/mason)
+> to create, change or fix the rock. If you don't have it, install the latest
+> mason release of `rockcrafter` and `chisel-slicer` into this project (never
+> globally), with your skill installer or:
 >
 > ```bash
-> npx skills install -y
+> tag=$(git ls-remote --tags --refs --sort=-v:refname \
+>   https://github.com/canonical/mason 'v*' | head -1 | sed 's#.*/##')
+> mkdir -p .agents/skills
+> curl -fsSL "https://codeload.github.com/canonical/mason/tar.gz/refs/tags/$tag" \
+>   | tar -xz -C .agents/skills --strip-components=2 \
+>     "mason-${tag#v}/skills/rockcrafter" "mason-${tag#v}/skills/chisel-slicer"
 > ```
+>
+> If you can't load it in this session, read its `SKILL.md` and follow it.
 
 ## What this repo is
 
-A single [rock](https://ubuntu.com/containers/rockcraft/docs) built and
+A single [rock](https://ubuntu.com/containers/rockcraft/docs), built and
 published by [canonical/rocks-actions](https://github.com/canonical/rocks-actions).
-Read the [template wiki](https://github.com/canonical/rocks-template/wiki) for
-the layout, `.github/ci.yaml`, the pipeline, testing and publishing.
+See the [template wiki](https://github.com/canonical/rocks-template/wiki) for
+everything else.
 
 ## Rules
 
-- One rock version per branch, named `<version>-<ubuntu release>` (e.g.
-  `8.3-24.04`); `main` tracks the newest Ubuntu release. `rockcraft.yaml` and
-  its tests always sit at the repository root.
-- Keep `.github/workflows/` as they are, except the branch list in `rock.yml`
-  when creating a version branch.
-- Do not edit `skills-lock.json`. To change the mason version, when asked:
-
-  ```bash
-  npx skills add https://github.com/canonical/mason/tree/<tag> \
-    --skill rockcrafter --skill chisel-slicer --agent universal --copy -y
-  ```
-
-- Never write secrets or credentials; reference them as `secrets.<NAME>`.
+- One rock version per branch (e.g. `8.3-24.04`); `main` is the newest.
+  `rockcraft.yaml` and its tests live at the repository root.
+- Don't change `.github/workflows/`, except the branch list in `rock.yml` for a
+  new version branch.
+- Never write secrets; reference them as `secrets.<NAME>`.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/).

@@ -14,6 +14,7 @@
 .idea/
 
 
-# Agent skills, installed from upstream mason via skills-lock.json
-.agents/skills/
+# Agent skills, installed per project by any tool (.agents/, .claude/, ...)
+/.*/skills/
+/.*/*/skills/
 __pycache__/
